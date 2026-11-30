@@ -1,6 +1,6 @@
 // 온라인이면 새 파일을 받고, 연결이 없거나 느리면 저장해 둔 파일을 쓴다.
 // 파일을 추가하거나 이름을 바꾸면 FILES를 고치고 CACHE 버전을 올린다.
-const CACHE = 'ds-quiz-v1';
+const CACHE = 'ds-quiz-v4';
 const FILES = [
   './',
   'index.html',
@@ -13,6 +13,7 @@ const FILES = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'data/sections.json',
+  'data/concepts.json',
   'data/01-stats.json',
   'data/02-preprocessing.json',
   'data/03-modeling.json',
