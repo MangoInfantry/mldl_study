@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/validate.mjs && node --test tests/quiz.test.mjs",
+    "serve": "python -m http.server 8000 --bind 127.0.0.1"
+  }
+}

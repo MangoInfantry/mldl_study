@@ -1,0 +1,8 @@
+[
+  { "id": "stats", "title": "통계·수학 기초", "description": "분포, 가설검정, 확률, 선형대수·미분", "file": "01-stats.json" },
+  { "id": "prep", "title": "데이터 전처리·EDA", "description": "결측치, 이상치, 인코딩, 데이터 누수", "file": "02-preprocessing.json" },
+  { "id": "model", "title": "머신러닝 모델링", "description": "회귀, 분류, 트리·앙상블, 비지도 학습", "file": "03-modeling.json" },
+  { "id": "eval", "title": "평가지표·검증", "description": "MAPE, F1, ROC-AUC, 교차검증", "file": "04-evaluation.json" },
+  { "id": "xai", "title": "모델 해석", "description": "SHAP, LIME, 변수 중요도, PDP", "file": "05-interpretation.json" },
+  { "id": "dl", "title": "딥러닝 기초", "description": "역전파, 옵티마이저, CNN, Transformer", "file": "06-deeplearning.json" }
+]
