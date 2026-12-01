@@ -32,12 +32,12 @@ export function LearnScreen() {
         onValueChange={(value) => router.replace(`/learn/?tab=${value}`, { scroll: false })}
         className="gap-3"
       >
-        <TabsList className="sticky top-0 z-10 flex h-auto! w-full justify-start gap-2 overflow-x-auto rounded-none bg-surface p-0 py-2 [scrollbar-width:none]">
+        <TabsList className="sticky top-0 z-10 grid h-auto! w-full grid-cols-6 gap-1.5 rounded-none bg-surface p-0 py-2">
           {sections.map((s) => (
             <TabsTrigger
               key={s.id}
               value={s.id}
-              className="h-10 flex-none rounded-full bg-background px-4 text-[15px] font-bold text-sub data-active:bg-foreground data-active:text-white"
+              className="h-10 min-w-0 rounded-full bg-background px-0 text-sm font-bold text-sub data-active:bg-foreground data-active:text-white"
             >
               {s.short}
             </TabsTrigger>
