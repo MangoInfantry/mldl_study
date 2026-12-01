@@ -31,10 +31,8 @@ function Block({ label, labelClass, children }: { label: string; labelClass: str
 /** 정답이든 오답이든 핵심 개념, 정답인 이유, 오답인 이유, 암기 팁을 보여 준다. */
 export function ExplanationPanel({ question, order, picked, emptyTitle }: Props) {
   const tone = TONES[picked === undefined ? "none" : isCorrect(question, picked) ? "ok" : "no"];
-  const why = question.why ?? question.easy ?? question.explanation;
-  const note = (index: number) => question.choiceNotes?.[index];
-  const myNote = picked !== undefined && picked !== question.answer ? note(picked) : undefined;
-  const others = order.filter((i) => i !== question.answer && i !== picked && note(i));
+  const wrongPick = picked !== undefined && picked !== question.answer ? picked : undefined;
+  const others = order.filter((i) => i !== question.answer && i !== picked);
 
   return (
     <section aria-live="polite" className={cn("space-y-3 rounded-2xl p-4", tone.box)}>
@@ -51,36 +49,32 @@ export function ExplanationPanel({ question, order, picked, emptyTitle }: Props)
 
       <Block label="왜 정답일까?" labelClass="text-ok-text">
         <p className="font-bold">{question.choices[question.answer]}</p>
-        <p className="mt-1 text-sub">{why}</p>
+        <p className="mt-1 text-sub">{question.why}</p>
       </Block>
 
-      {myNote && picked !== undefined && (
+      {wrongPick !== undefined && (
         <Block label="왜 오답일까?" labelClass="text-no-text">
-          <p className="font-bold">{question.choices[picked]}</p>
-          <p className="mt-1 text-sub">{myNote}</p>
+          <p className="font-bold">{question.choices[wrongPick]}</p>
+          <p className="mt-1 text-sub">{question.choiceNotes[wrongPick]}</p>
         </Block>
       )}
 
-      {others.length > 0 && (
-        <details className="group rounded-xl bg-background px-4 py-3">
-          <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-sub [&::-webkit-details-marker]:hidden">
-            다른 보기는 왜 틀렸을까?
-            <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
-          </summary>
-          <ul className="mt-2 space-y-3 border-t border-line pt-3 text-[15px] leading-6">
-            {others.map((i) => (
-              <li key={i}>
-                <p className="font-bold">{question.choices[i]}</p>
-                <p className="text-sub">{note(i)}</p>
-              </li>
-            ))}
-          </ul>
-        </details>
-      )}
+      <details className="group rounded-xl bg-background px-4 py-3">
+        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-bold text-sub [&::-webkit-details-marker]:hidden">
+          다른 보기는 왜 틀렸을까?
+          <ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />
+        </summary>
+        <ul className="mt-2 space-y-3 border-t border-line pt-3 text-[15px] leading-6">
+          {others.map((i) => (
+            <li key={i}>
+              <p className="font-bold">{question.choices[i]}</p>
+              <p className="text-sub">{question.choiceNotes[i]}</p>
+            </li>
+          ))}
+        </ul>
+      </details>
 
-      {question.tip && (
-        <p className="px-1 text-sm font-medium text-muted-foreground">💡 {question.tip}</p>
-      )}
+      <p className="px-1 text-sm font-medium text-muted-foreground">💡 {question.tip}</p>
     </section>
   );
 }
