@@ -22,6 +22,8 @@ const sessionSchema = z.object({
   orders: z.record(z.string(), z.array(z.number())),
   answers: z.record(z.string(), z.number()),
   index: z.number(),
+  /** 나가기를 누르면 돌아갈 화면 */
+  from: z.string().optional(),
 });
 const resultSchema = sessionSchema.extend({ at: z.number() });
 

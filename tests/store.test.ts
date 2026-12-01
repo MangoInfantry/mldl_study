@@ -64,7 +64,7 @@ describe("저장된 기록 읽기", () => {
   });
 
   test("사라진 문제가 들어 있는 풀이 세션은 버린다", async () => {
-    state().startStudy("학습", ["stats-001"]);
+    state().startStudy("학습", ["stats-001"], "/learn/");
     const saved = JSON.parse(memory.get(STORAGE_KEY)!);
     saved.study.ids = ["없는-문제"];
     memory.set(STORAGE_KEY, JSON.stringify(saved));
@@ -81,18 +81,18 @@ describe("저장된 기록 읽기", () => {
 
 describe("개념 학습", () => {
   test("틀리면 고른 답과 함께 오답노트에 넣고, 다시 맞히면 뺀다", () => {
-    state().startStudy("학습", ["stats-001"]);
+    state().startStudy("학습", ["stats-001"], "/learn/");
     state().answerStudy(wrongChoiceOf("stats-001"));
     expect(state().wrong["stats-001"].picked).toBe(wrongChoiceOf("stats-001"));
 
-    state().startStudy("다시", ["stats-001"]);
+    state().startStudy("다시", ["stats-001"], "/learn/");
     state().answerStudy(answerOf("stats-001"));
     expect(state().wrong).toEqual({});
     expect(state().records["stats-001"]).toEqual({ attempts: 2, correct: 1, last: true });
   });
 
   test("한 문제의 답은 한 번만 기록한다", () => {
-    state().startStudy("학습", ["stats-001", "stats-002"]);
+    state().startStudy("학습", ["stats-001", "stats-002"], "/learn/");
     state().answerStudy(answerOf("stats-001"));
     state().answerStudy(wrongChoiceOf("stats-001"));
     expect(state().records["stats-001"].attempts).toBe(1);

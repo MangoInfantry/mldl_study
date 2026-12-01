@@ -22,10 +22,9 @@ import { questionById, questions } from "@/lib/questions";
 
 type Actions = {
   toggleBookmark: (id: string) => void;
-  startStudy: (title: string, ids: string[]) => void;
+  startStudy: (title: string, ids: string[], from: string) => void;
   answerStudy: (picked: number) => void;
   nextStudy: () => void;
-  endStudy: () => void;
   startTest: (kind: TestKind) => void;
   answerTest: (kind: TestKind, picked: number) => void;
   moveTest: (kind: TestKind, index: number) => void;
@@ -75,9 +74,9 @@ export const useAppStore = create<AppState>()(
 
       toggleBookmark: (id) => set((s) => ({ bookmarks: toggleBookmark(s.bookmarks, id) })),
 
-      startStudy: (title, ids) => {
+      startStudy: (title, ids, from) => {
         const list = ids.flatMap((id) => questionById.get(id) ?? []);
-        if (list.length) set({ study: createSession(title, list) });
+        if (list.length) set({ study: { ...createSession(title, list), from } });
       },
       answerStudy: (picked) =>
         set((s) => {
@@ -94,7 +93,6 @@ export const useAppStore = create<AppState>()(
         set((s) =>
           s.study ? { study: { ...s.study, index: Math.min(s.study.index + 1, s.study.ids.length) } } : s,
         ),
-      endStudy: () => set({ study: null }),
 
       startTest: (kind) =>
         set((s) => {
