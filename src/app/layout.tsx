@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { StoreHydrator } from "@/components/store-hydrator";
 import "./globals.css";
 
 const pretendard = localFont({
@@ -24,7 +25,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ko" className={`${pretendard.variable} antialiased`}>
-      <body>{children}</body>
+      <body>
+        <div className="mx-auto min-h-dvh max-w-[600px] bg-background">
+          <StoreHydrator>{children}</StoreHydrator>
+        </div>
+      </body>
     </html>
   );
 }
